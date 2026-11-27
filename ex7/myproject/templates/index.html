@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArtStudio — JS Canvas Drawing App</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo-badge">🎨</span>
+        <div>
+          <h1>ArtStudio</h1>
+          <p class="subtitle">Interactive HTML5 & amp; JavaScript Drawing Pad</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="downloadBtn" class="action-btn save-btn">⬇ Save PNG</button>
+        <button id="clearBtn" class="action-btn danger-btn">🗑 Clear Canvas</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <!-- Shape & Brush Tools -->
+      <div class="tool-group">
+        <span class="group-label">Tools</span>
+        <button class="tool-btn active" data-tool="brush" title="Freehand Brush">🖌 Brush</button>
+        <button class="tool-btn" data-tool="line" title="Straight Line">📏 Line</button>
+        <button class="tool-btn" data-tool="rectangle" title="Rectangle">⬜ Rect</button>
+        <button class="tool-btn" data-tool="circle" title="Circle">⚪ Circle</button>
+        <button class="tool-btn" data-tool="eraser" title="Eraser">🧽 Eraser</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Color Swatches + Custom Picker -->
+      <div class="tool-group">
+        <span class="group-label">Color</span>
+        <div class="swatches">
+          <button class="swatch active" data-color="#1e293b" style="background:#1e293b;"></button>
+          <button class="swatch" data-color="#ef4444" style="background:#ef4444;"></button>
+          <button class="swatch" data-color="#f59e0b" style="background:#f59e0b;"></button>
+          <button class="swatch" data-color="#10b981" style="background:#10b981;"></button>
+          <button class="swatch" data-color="#3b82f6" style="background:#3b82f6;"></button>
+          <button class="swatch" data-color="#8b5cf6" style="background:#8b5cf6;"></button>
+        </div>
+        <input type="color" id="colorPicker" value="#1e293b" title="Custom Color">
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Line Width Control -->
+      <div class="tool-group">
+        <span class="group-label">Size: <strong id="widthValue">4</strong>px</span>
+        <input type="range" id="lineWidth" min="1" max="35" value="4">
+      </div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="drawingCanvas" width="920" height="480"></canvas>
+    </div>
+  </div>
+
+  <script src="{% static 'script.js' %}"></script>
+</body>
+</html>
